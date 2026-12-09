@@ -1,234 +1,151 @@
 # EventPartner
 
-```{=html}
-<p align="center">
-```
-`<strong>`{=html}Platform Pengelolaan Kerja Sama Sponsorship
-Event`</strong>`{=html}
-```{=html}
-</p>
-```
-EventPartner adalah aplikasi web yang membantu penyelenggara event dan
-calon sponsor mengelola proses kerja sama sponsorship dalam satu
-platform. Sistem mendukung proses mulai dari publikasi event dan paket
-sponsorship, pengajuan kerja sama, review, negosiasi, penyusunan
-perjanjian, hingga monitoring realisasi sponsorship.
+**EventPartner** adalah aplikasi web untuk menghubungkan penyelenggara
+event dengan calon sponsor serta membantu mengelola proses kerja sama
+sponsorship secara terstruktur, mulai dari publikasi event dan pengajuan
+sponsorship hingga negosiasi, perjanjian, dan monitoring realisasi kerja
+sama.
 
-🌐 **Website:** [eventpartner.free.nf](https://eventpartner.free.nf/)
-
-## Daftar Isi
-
--   [Fitur Utama](#fitur-utama)
--   [Peran Pengguna](#peran-pengguna)
--   [Alur Kerja](#alur-kerja)
--   [Teknologi](#teknologi)
--   [Akun Demo](#akun-demo)
--   [Menjalankan Project Secara
-    Lokal](#menjalankan-project-secara-lokal)
--   [Perintah Pengembangan](#perintah-pengembangan)
--   [Keamanan](#keamanan)
+🌐 **Website:** https://eventpartner.free.nf/
 
 ## Fitur Utama
 
--   Halaman publik untuk melihat event dan informasi detail event.
--   Pengelolaan event dan kategori event.
--   Pengelolaan paket sponsorship pada setiap event.
--   Pengajuan sponsorship oleh sponsor dengan informasi dan dokumen
-    pendukung.
--   Pengelolaan serta review pengajuan sponsorship.
--   Negosiasi kerja sama antara organizer dan sponsor.
--   Penyusunan perjanjian atau MoU, termasuk proses persetujuan, revisi,
-    dan tanda tangan.
--   Pengelolaan dokumen kerja sama.
--   Monitoring realisasi dan progres kewajiban sponsorship.
--   Dashboard sesuai peran pengguna.
--   Notifikasi dan activity log.
--   Pengelolaan pengguna oleh admin.
-
-## Peran Pengguna
-
-  -----------------------------------------------------------------------
-  Peran                               Deskripsi
-  ----------------------------------- -----------------------------------
-  Admin                               Mengelola pengguna, kategori, dan
-                                      administrasi sistem.
-
-  Organizer                           Mengelola event, paket sponsorship,
-                                      pengajuan sponsor, perjanjian, dan
-                                      realisasi kerja sama.
-
-  Sponsor                             Menjelajahi event, mengajukan
-                                      sponsorship, mengikuti negosiasi,
-                                      serta memantau kerja sama.
-  -----------------------------------------------------------------------
-
-## Alur Kerja
-
-1.  Organizer membuat event dan menentukan paket sponsorship.
-2.  Sponsor melihat event yang tersedia dan memilih paket yang sesuai.
-3.  Sponsor mengirimkan pengajuan kerja sama.
-4.  Organizer meninjau pengajuan dan melanjutkan proses review atau
-    negosiasi.
-5.  Pihak terkait menyusun dan menyepakati perjanjian kerja sama.
-6.  Organizer dan sponsor memantau progres realisasi sponsorship melalui
-    sistem.
+- Halaman publik untuk melihat event dan detail event.
+- Autentikasi dan akses berdasarkan peran: **Admin, Organizer, dan
+  Sponsor**.
+- Dashboard sesuai peran pengguna.
+- Pengelolaan event dan kategori event.
+- Pengelolaan paket sponsorship.
+- Pengajuan sponsorship beserta dokumen pendukung.
+- Review dan pengelolaan status pengajuan.
+- Ruang negosiasi dan pesan terkait kerja sama.
+- Pembuatan perjanjian/MoU, permintaan revisi, dan tanda tangan pihak
+  terkait.
+- Pengelolaan dokumen perjanjian.
+- Monitoring realisasi sponsorship dan progres kewajiban kerja sama.
+- Notifikasi, laporan, dan activity log.
+- Pengaturan sistem oleh admin.
 
 ## Teknologi
 
-  Teknologi        Kegunaan
-  ---------------- ------------------------------------------------
-  Laravel 13       Framework backend
-  PHP 8.3+         Bahasa pemrograman
-  Blade            Template antarmuka
-  Tailwind CSS 4   Styling antarmuka
-  Vite             Build dan pengelolaan asset frontend
-  Alpine.js        Interaksi antarmuka
-  MySQL            Database yang dapat digunakan untuk deployment
+Teknologi Kegunaan
 
-## Akun Demo
+---
 
-Akun demo berikut disediakan oleh `DemoAccountSeeder` untuk mencoba
-aplikasi. Jalankan seeder terlebih dahulu jika akun belum tersedia pada
-database.
+Laravel 13 Framework aplikasi backend
+PHP 8.3+ Bahasa pemrograman
+Blade Template antarmuka
+Tailwind CSS Styling antarmuka
+Vite Pengelolaan dan build asset frontend
+Alpine.js Interaksi antarmuka
+MySQL Database
 
-  Role        Email                           Password
-  ----------- ------------------------------- --------------------------
-  Admin       `admin@eventpartner.test`       `EvtPartner!Admin2026`
-  Organizer   `organizer@eventpartner.test`   `EvtPartner!Org2026`
-  Sponsor     `sponsor@eventpartner.test`     `EvtPartner!Sponsor2026`
+## Alur Kerja Singkat
 
-**Website demo:** https://eventpartner.free.nf/
-
-> Akun demo ditujukan untuk demonstrasi. Jangan gunakan password
-> tersebut untuk akun produksi atau data sensitif.
+1.  Organizer membuat event dan menentukan paket sponsorship.
+2.  Sponsor melihat event yang tersedia dan mengajukan kerja sama.
+3.  Organizer meninjau pengajuan dan dapat melanjutkan ke proses
+    negosiasi.
+4.  Kedua pihak menyusun serta menyepakati perjanjian kerja sama.
+5.  Organizer dan sponsor memantau realisasi sponsorship melalui sistem.
 
 ## Menjalankan Project Secara Lokal
 
 ### Persyaratan
 
--   PHP 8.3 atau versi yang sesuai dengan kebutuhan project.
--   Composer.
--   Node.js dan npm.
--   Database MySQL atau database lain yang didukung konfigurasi Laravel.
+- PHP 8.3 atau versi yang sesuai dengan konfigurasi project.
+- Composer.
+- Node.js dan npm.
+- MySQL.
 
-### 1. Clone repository
+### Instalasi
 
-Ganti `URL_REPOSITORY` dengan URL repository GitHub project ini.
+Clone repository:
 
-``` bash
+```bash
 git clone URL_REPOSITORY
+```
+
+Masuk ke folder project:
+
+```bash
 cd eventpartner
 ```
 
-### 2. Install dependency
+Install dependency PHP dan frontend:
 
-``` bash
+```bash
 composer install
 npm install
 ```
 
-### 3. Siapkan file environment
+Buat file konfigurasi environment:
 
-**Windows PowerShell:**
+**Windows PowerShell**
 
-``` powershell
+```powershell
 Copy-Item .env.example .env
 ```
 
-**macOS/Linux:**
+**macOS/Linux**
 
-``` bash
+```bash
 cp .env.example .env
 ```
 
-### 4. Konfigurasi database
+Buat application key:
 
-Buka file `.env` dan sesuaikan konfigurasi database. Contoh untuk MySQL:
-
-``` env
-APP_NAME=EventPartner
-APP_ENV=local
-APP_DEBUG=true
-APP_URL=http://127.0.0.1:8000
-
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=eventpartner
-DB_USERNAME=root
-DB_PASSWORD=
+```bash
+php artisan key:generate
 ```
 
-Buat database dengan nama yang sama melalui phpMyAdmin atau MySQL
-sebelum menjalankan migration.
+Buat database MySQL untuk aplikasi, lalu sesuaikan konfigurasi `DB_*`
+pada file `.env`.
 
-### 5. Generate application key dan siapkan database
+Jalankan migration dan data demo:
 
-``` bash
-php artisan key:generate
+```bash
 php artisan migrate --seed
 ```
 
-Perintah `migrate --seed` menjalankan migration dan seeder utama,
-termasuk akun demo.
+Build asset frontend:
 
-### 6. Build asset frontend
-
-``` bash
+```bash
 npm run build
 ```
 
-### 7. Jalankan aplikasi
+Jalankan server Laravel:
 
-``` bash
+```bash
 php artisan serve
 ```
 
-Buka alamat berikut di browser:
+Buka aplikasi melalui alamat lokal yang ditampilkan oleh Laravel,
+biasanya `http://127.0.0.1:8000`.
 
-``` text
-http://127.0.0.1:8000
-```
+## Akun Demo
 
-Untuk pengembangan frontend, jalankan Vite di terminal terpisah:
+Berikut akun demo untuk mencoba aplikasi EventPartner:
 
-``` bash
-npm run dev
-```
+| Role      | Email                       | Password               |
+| --------- | --------------------------- | ---------------------- |
+| Admin     | admin@eventpartner.test     | EvtPartner!Admin2026   |
+| Organizer | organizer@eventpartner.test | EvtPartner!Org2026     |
+| Sponsor   | sponsor@eventpartner.test   | EvtPartner!Sponsor2026 |
 
-## Perintah Pengembangan
+**Website:** https://eventpartner.free.nf/
 
-Jalankan test:
+## Catatan Keamanan
 
-``` bash
-php artisan test
-```
-
-Hapus cache konfigurasi:
-
-``` bash
-php artisan config:clear
-```
-
-Jalankan migration:
-
-``` bash
-php artisan migrate
-```
-
-## Keamanan
-
--   Jangan commit file `.env` ke repository.
--   Jangan memasukkan `APP_KEY`, password database, atau kredensial
-    pribadi ke README.
--   Pastikan `.env` tercantum dalam `.gitignore`.
--   Gunakan akun demo hanya untuk pengujian dan demonstrasi.
--   Jangan memberikan akun demo akses ke data atau fungsi penting pada
-    lingkungan produksi.
--   Jika kredensial pernah terunggah ke repository publik, ganti
-    password atau secret terkait.
+- Jangan mengunggah file `.env` ke repository.
+- Jangan membagikan `APP_KEY`, password database, atau kredensial
+  akun.
+- Gunakan `.env.example` untuk membagikan contoh konfigurasi tanpa
+  nilai rahasia.
+- Jika kredensial pernah terunggah ke repository publik, segera ganti
+  atau rotasi kredensial tersebut.
 
 ## Pengembang
 
 **EventPartner**\
-Platform Pengelolaan Kerja Sama Sponsorship Event
+Aplikasi Pengelolaan Kerja Sama Sponsorship Event
