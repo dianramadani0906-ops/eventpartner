@@ -1,0 +1,24 @@
+# ==============================================================================
+# EVENTPARTNER - Root .htaccess for InfinityFree (htdocs/)
+# Mengarahkan seluruh request ke public/ dan memblokir akses ke file internal.
+# ==============================================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Blokir akses langsung ke file sensitif & folder internal Laravel
+    RewriteRule ^(\.env|\.env\..*|\.git|composer\.json|composer\.lock|package\.json|package-lock\.json|vite\.config\.js|phpunit\.xml|artisan) - [F,L]
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor|desain)(/.*)?$ - [F,L]
+
+    # 2. Jika request sudah menuju public/, lanjutkan ke aturan public/.htaccess
+    RewriteCond %{REQUEST_URI} ^/public/
+    RewriteRule ^ - [L]
+
+    # 3. Arahkan seluruh request root & asset (/build/..., /events, dll) ke public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Tambahan proteksi file tersembunyi (dotfiles)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
